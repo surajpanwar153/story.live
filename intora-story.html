@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Intora Story — Built for the World's Real Problems.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #00695C;
+  --teal-l: #00897B;
+  --teal-xl: #4DB6AC;
+  --teal-pale: #E0F2F1;
+  --navy: #0A1628;
+  --navy-m: #0D1F35;
+  --ink: #1A2A2A;
+  --grey: #607D8B;
+  --mist: #90A4AE;
+  --off: #F4F8F7;
+  --white: #FFFFFF;
+  --display: 'Playfair Display', Georgia, serif;
+  --mono: 'Space Mono', monospace;
+  --body: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--off); color: var(--ink); font-family: var(--body); overflow-x: hidden; cursor: none; }
+
+/* ─── CURSOR ─── */
+#dot  { position:fixed; width:7px; height:7px; background:var(--teal); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:transform .12s; }
+#ring { position:fixed; width:30px; height:30px; border:1.5px solid var(--teal); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); opacity:.35; transition:all .18s ease; }
+body:hover #dot { transform:translate(-50%,-50%) scale(1); }
+
+/* ─── FIXED NAV ─── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 18px 52px;
+  background: rgba(10,22,40,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0,105,92,0.2);
+}
+.nav-logo { font-family:var(--display); font-size:20px; font-weight:900; color:var(--white); letter-spacing:-0.5px; text-decoration:none; }
+.nav-logo span { color:var(--teal-l); font-style:italic; }
+.nav-chapters { display:flex; gap:28px; list-style:none; }
+.nav-chapters a { font-family:var(--mono); font-size:9px; letter-spacing:2.5px; text-transform:uppercase; color:rgba(255,255,255,0.35); text-decoration:none; transition:color .2s; }
+.nav-chapters a:hover { color:var(--teal-xl); }
+.nav-progress { width:90px; height:2px; background:rgba(255,255,255,0.08); border-radius:2px; overflow:hidden; }
+.nav-progress-fill { height:100%; background:var(--teal); width:0%; transition:width .1s; }
+
+/* ─── CHAPTER OPENER ─── */
+.chapter-label {
+  font-family:var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase;
+  display:inline-flex; align-items:center; gap:10px; margin-bottom:20px;
+}
+.chapter-label::before { content:''; width:24px; height:1px; background:currentColor; }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex; flex-direction:column; align-items:flex-start; justify-content:flex-end;
+  padding: 0 52px 80px;
+  position: relative; overflow: hidden;
+}
+
+/* animated grid */
+.hero-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(0,105,92,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,105,92,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridDrift 30s linear infinite;
+}
+@keyframes gridDrift { from{background-position:0 0} to{background-position:60px 60px} }
+
+/* big year */
+.hero-year {
+  position:absolute; right:-40px; bottom:-60px;
+  font-family:var(--display); font-size:340px; font-weight:900; line-height:1;
+  color:rgba(0,105,92,0.07); pointer-events:none; user-select:none; letter-spacing:-12px;
+}
+
+/* orbit decoration top-right */
+.hero-orbit {
+  position:absolute; top:60px; right:52px;
+  width:280px; height:280px; opacity:.6;
+}
+.o-ring1 { animation: spin 25s linear infinite; transform-origin:140px 140px; }
+.o-ring2 { animation: spin 40s linear infinite reverse; transform-origin:140px 140px; }
+.o-pulse { animation: pulse 3s ease-in-out infinite; }
+@keyframes spin    { to{ transform:rotate(360deg) } }
+@keyframes pulse   { 0%,100%{ opacity:.7 } 50%{ opacity:1 } }
+
+.hero-eyebrow { color:var(--teal-l); margin-bottom:28px; opacity:1; }
+.hero-title {
+  font-family:var(--display); font-size:clamp(52px,7vw,96px); font-weight:900;
+  line-height:1; letter-spacing:-3px; color:var(--white);
+  max-width:780px; margin-bottom:32px;
+  opacity:1;
+}
+.hero-title em { color:var(--teal-l); font-style:italic; }
+.hero-sub {
+  font-size:18px; color:rgba(255,255,255,0.45); line-height:1.8;
+  font-weight:300; max-width:520px; margin-bottom:52px;
+  opacity:1;
+}
+.hero-scroll {
+  display:flex; align-items:center; gap:14px;
+  font-family:var(--mono); font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  color:rgba(255,255,255,0.25);
+  opacity:1;
+}
+.hero-scroll-line { width:40px; height:1px; background:var(--teal); }
+@keyframes expandLine { to{transform:scaleX(1)} }
+
+@keyframes slideUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+/* ─── CHAPTER 1: ORIGIN ─── */
+#origin {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr; align-items:center;
+  padding: 120px 52px;
+  background: var(--white);
+  position: relative;
+}
+#origin::before {
+  content:'01';
+  position:absolute; left:52px; top:60px;
+  font-family:var(--display); font-size:160px; font-weight:900;
+  color:rgba(0,105,92,0.04); line-height:1; pointer-events:none;
+}
+.origin-text { padding-right:60px; }
+.origin-text .chapter-label { color:var(--teal); }
+.origin-text h2 { font-family:var(--display); font-size:clamp(36px,4vw,58px); font-weight:900; letter-spacing:-2px; line-height:1.05; color:var(--navy); margin-bottom:28px; }
+.origin-text h2 em { font-style:italic; color:var(--teal); }
+.origin-text p { font-size:16px; color:var(--grey); line-height:1.9; font-weight:300; margin-bottom:20px; }
+.origin-text p strong { color:var(--navy); font-weight:500; }
+
+.origin-visual {
+  position:relative; padding:48px;
+  background:var(--navy); overflow:hidden;
+}
+.origin-visual::before {
+  content:'';
+  position:absolute; top:-40px; right:-40px; width:200px; height:200px;
+  border-radius:50%; background:radial-gradient(circle, rgba(0,137,123,0.2), transparent 70%);
+}
+.origin-stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(0,105,92,0.15); }
+.origin-stat {
+  background:var(--navy-m); padding:32px 24px;
+  border-bottom:2px solid transparent; transition:border-color .3s;
+}
+.origin-stat:hover { border-color:var(--teal); }
+.origin-stat-num { font-family:var(--display); font-size:42px; font-weight:900; color:var(--teal-l); line-height:1; letter-spacing:-1px; }
+.origin-stat-label { font-family:var(--mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--mist); margin-top:8px; }
+
+/* ─── CHAPTER 2: INTORA LAB ─── */
+#lab {
+  min-height:100vh;
+  background:var(--off);
+  padding:120px 52px;
+  position:relative; overflow:hidden;
+}
+#lab::after {
+  content:'LAB';
+  position:absolute; right:-30px; bottom:-40px;
+  font-family:var(--display); font-size:240px; font-weight:900;
+  color:rgba(0,105,92,0.04); pointer-events:none; line-height:1;
+}
+.lab-header { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:end; margin-bottom:80px; }
+.lab-header .chapter-label { color:var(--teal); }
+.lab-header h2 { font-family:var(--display); font-size:clamp(36px,4.5vw,64px); font-weight:900; letter-spacing:-2px; color:var(--navy); line-height:1.05; }
+.lab-header-right p { font-size:16px; color:var(--grey); line-height:1.9; font-weight:300; margin-bottom:16px; }
+
+.lab-pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid rgba(0,105,92,0.12); }
+.lab-pillar {
+  padding:44px 32px; border-right:1px solid rgba(0,105,92,0.12);
+  position:relative; transition:background .3s; cursor:none; overflow:hidden;
+}
+.lab-pillar:last-child { border-right:none; }
+.lab-pillar::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:var(--teal); transform:scaleX(0); transform-origin:left; transition:transform .4s ease;
+}
+.lab-pillar:hover::after { transform:scaleX(1); }
+.lab-pillar:hover { background:var(--white); }
+.lab-pillar-num { font-family:var(--mono); font-size:9px; letter-spacing:2px; color:var(--teal); margin-bottom:20px; }
+.lab-pillar h3 { font-family:var(--display); font-size:22px; font-weight:700; color:var(--navy); letter-spacing:-0.3px; margin-bottom:12px; line-height:1.2; }
+.lab-pillar p { font-size:13px; color:var(--grey); line-height:1.8; font-weight:300; }
+.lab-pillar-tag {
+  display:inline-block; margin-top:20px;
+  font-family:var(--mono); font-size:8px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--teal); padding:5px 10px; border:1px solid rgba(0,105,92,0.3);
+}
+
+/* ─── CHAPTER 3: ORBIT ─── */
+#orbit-section {
+  min-height:100vh;
+  background:var(--navy);
+  display:grid; grid-template-columns:1fr 1fr; align-items:center;
+  padding:120px 52px; gap:80px;
+  position:relative; overflow:hidden;
+}
+.orbit-starfield {
+  position:absolute; inset:0; overflow:hidden; pointer-events:none;
+}
+.star {
+  position:absolute; border-radius:50%; background:white;
+  animation: twinkle var(--d,3s) ease-in-out infinite var(--delay,0s);
+}
+@keyframes twinkle { 0%,100%{opacity:.1} 50%{opacity:.7} }
+
+.orbit-text .chapter-label { color:var(--teal-l); }
+.orbit-text h2 { font-family:var(--display); font-size:clamp(36px,4vw,58px); font-weight:900; letter-spacing:-2px; color:var(--white); line-height:1.05; margin-bottom:28px; }
+.orbit-text h2 em { color:var(--teal-l); font-style:italic; }
+.orbit-text p { font-size:15px; color:rgba(255,255,255,.45); line-height:1.9; font-weight:300; margin-bottom:18px; }
+.orbit-text p strong { color:var(--teal-xl); font-weight:400; }
+
+.orbit-metrics { display:flex; flex-direction:column; gap:1px; margin-top:40px; }
+.orbit-metric {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 0; border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.orbit-metric-label { font-family:var(--mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--mist); }
+.orbit-metric-val { font-family:var(--display); font-size:22px; font-weight:700; color:var(--teal-l); }
+
+.orbit-vis { position:relative; display:flex; align-items:center; justify-content:center; }
+.orbit-big-svg { width:100%; max-width:460px; }
+.o-big-ring1 { animation:spin 20s linear infinite; transform-origin:230px 230px; }
+.o-big-ring2 { animation:spin 35s linear infinite reverse; transform-origin:230px 230px; }
+.o-big-ring3 { animation:spin 55s linear infinite; transform-origin:230px 230px; }
+
+/* ─── CHAPTER 4: BHUMI ─── */
+#bhumi {
+  min-height:100vh;
+  background:var(--white);
+  padding:120px 52px;
+  position:relative; overflow:hidden;
+}
+.bhumi-header { margin-bottom:80px; max-width:700px; }
+.bhumi-header .chapter-label { color:var(--teal); }
+.bhumi-header h2 { font-family:var(--display); font-size:clamp(36px,4.5vw,64px); font-weight:900; letter-spacing:-2px; color:var(--navy); line-height:1.05; margin-bottom:20px; }
+.bhumi-header h2 em { color:var(--teal); font-style:italic; }
+.bhumi-header p { font-size:16px; color:var(--grey); line-height:1.9; font-weight:300; }
+
+.bhumi-layers { position:relative; }
+.bhumi-layer {
+  display:grid; grid-template-columns:80px 1fr 1fr; gap:0;
+  margin-bottom:2px; min-height:140px;
+  transition:all .3s;
+}
+.bhumi-layer-num {
+  display:flex; align-items:center; justify-content:center;
+  background:var(--teal); color:var(--white);
+  font-family:var(--display); font-size:28px; font-weight:900; writing-mode:vertical-lr;
+  letter-spacing:4px; text-transform:uppercase; padding:20px 0;
+  font-size:11px; font-family:var(--mono); letter-spacing:3px;
+}
+.bhumi-layer:nth-child(2) .bhumi-layer-num { background:var(--teal-l); }
+.bhumi-layer:nth-child(3) .bhumi-layer-num { background:var(--teal-xl); }
+.bhumi-layer:nth-child(4) .bhumi-layer-num { background:var(--navy); }
+
+.bhumi-layer-content { background:var(--off); padding:36px 32px; border-right:1px solid rgba(0,105,92,0.08); }
+.bhumi-layer-content h3 { font-family:var(--display); font-size:20px; font-weight:700; color:var(--navy); margin-bottom:10px; letter-spacing:-0.3px; }
+.bhumi-layer-content p { font-size:13px; color:var(--grey); line-height:1.8; font-weight:300; }
+
+.bhumi-layer-stat { background:var(--navy); padding:36px 32px; display:flex; flex-direction:column; justify-content:center; }
+.bhumi-layer-stat .stat-big { font-family:var(--display); font-size:40px; font-weight:900; color:var(--teal-l); letter-spacing:-1px; line-height:1; }
+.bhumi-layer-stat .stat-desc { font-family:var(--mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--mist); margin-top:8px; }
+
+/* ─── EXPANSION TIMELINE ─── */
+#expansion {
+  padding:120px 52px;
+  background:var(--off);
+  position:relative; overflow:hidden;
+}
+.expansion-header { text-align:center; margin-bottom:80px; }
+.expansion-header .chapter-label { color:var(--teal); justify-content:center; }
+.expansion-header h2 { font-family:var(--display); font-size:clamp(36px,4.5vw,64px); font-weight:900; letter-spacing:-2px; color:var(--navy); }
+
+.timeline { position:relative; }
+.timeline::before {
+  content:''; position:absolute; left:50%; top:0; bottom:0;
+  width:1px; background:linear-gradient(to bottom, transparent, var(--teal) 10%, var(--teal) 90%, transparent);
+  transform:translateX(-50%);
+}
+.tl-item {
+  display:grid; grid-template-columns:1fr 60px 1fr;
+  align-items:center; margin-bottom:52px; gap:0;
+}
+.tl-item:nth-child(even) .tl-content-left  { order:3; text-align:left; padding-left:40px; padding-right:0; }
+.tl-item:nth-child(even) .tl-content-right { order:1; text-align:right; padding-right:40px; padding-left:0; }
+.tl-item:nth-child(even) .tl-node { order:2; }
+
+.tl-content-left  { padding-right:40px; text-align:right; }
+.tl-content-right { padding-left:40px; }
+.tl-date {
+  font-family:var(--mono); font-size:10px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--teal); margin-bottom:8px;
+}
+.tl-title { font-family:var(--display); font-size:20px; font-weight:700; color:var(--navy); letter-spacing:-0.3px; margin-bottom:6px; }
+.tl-desc { font-size:13px; color:var(--grey); line-height:1.8; font-weight:300; }
+.tl-node {
+  display:flex; align-items:center; justify-content:center;
+  width:60px; height:60px;
+}
+.tl-dot {
+  width:14px; height:14px; border-radius:50%;
+  background:var(--teal); border:3px solid var(--off);
+  box-shadow:0 0 0 1px var(--teal);
+  position:relative; z-index:2;
+}
+.tl-item.active .tl-dot { background:var(--teal-l); box-shadow:0 0 0 6px rgba(0,137,123,0.15); }
+.tl-item.future .tl-dot { background:transparent; border:1.5px solid var(--mist); box-shadow:none; }
+
+/* ─── MISSION ─── */
+#mission {
+  background:var(--navy);
+  padding:140px 52px;
+  text-align:center;
+  position:relative; overflow:hidden;
+}
+.mission-bg-text {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  font-family:var(--display); font-size:clamp(120px,18vw,280px); font-weight:900;
+  color:rgba(0,105,92,0.05); white-space:nowrap; pointer-events:none;
+  letter-spacing:-8px; line-height:1;
+}
+.mission-quote {
+  font-family:var(--display); font-size:clamp(28px,3.5vw,52px); font-weight:400; font-style:italic;
+  color:var(--white); line-height:1.3; max-width:820px; margin:0 auto 40px;
+  letter-spacing:-0.5px; position:relative; z-index:1;
+}
+.mission-quote strong { font-style:normal; font-weight:900; color:var(--teal-l); }
+.mission-attr {
+  font-family:var(--mono); font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  color:rgba(255,255,255,0.25); position:relative; z-index:1;
+}
+
+/* ─── CTA ─── */
+#cta {
+  background:var(--teal);
+  padding:100px 52px;
+  display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:60px;
+  position:relative; overflow:hidden;
+}
+#cta::before {
+  content:'';
+  position:absolute; right:-100px; top:50%; transform:translateY(-50%);
+  width:400px; height:400px;
+  border-radius:50%; border:1px solid rgba(255,255,255,0.1);
+}
+#cta::after {
+  content:'';
+  position:absolute; right:-40px; top:50%; transform:translateY(-50%);
+  width:250px; height:250px;
+  border-radius:50%; border:1px solid rgba(255,255,255,0.08);
+}
+.cta-left h2 { font-family:var(--display); font-size:clamp(32px,4vw,54px); font-weight:900; letter-spacing:-2px; color:var(--white); line-height:1.05; margin-bottom:16px; }
+.cta-left p { font-size:16px; color:rgba(255,255,255,0.6); line-height:1.8; font-weight:300; }
+.cta-right { position:relative; z-index:1; }
+.cta-form { display:flex; flex-direction:column; gap:14px; max-width:380px; }
+.cta-input {
+  background:rgba(0,0,0,0.2); border:1px solid rgba(255,255,255,0.15);
+  padding:15px 18px; font-family:var(--mono); font-size:11px; letter-spacing:1px;
+  color:var(--white); outline:none; transition:border-color .2s;
+}
+.cta-input::placeholder { color:rgba(255,255,255,0.3); }
+.cta-input:focus { border-color:rgba(255,255,255,0.5); }
+.cta-btn {
+  background:var(--navy); border:none; padding:15px 28px;
+  font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:3px;
+  text-transform:uppercase; color:var(--white); cursor:none; transition:all .2s;
+  align-self:flex-start;
+}
+.cta-btn:hover { background:rgba(0,0,0,0.5); }
+
+/* ─── FOOTER ─── */
+footer {
+  background:var(--navy); border-top:1px solid rgba(255,255,255,0.04);
+  padding:40px 52px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.footer-brand { font-family:var(--display); font-size:18px; font-weight:900; color:var(--white); letter-spacing:-0.5px; }
+.footer-brand span { color:var(--teal-l); font-style:italic; }
+.footer-copy { font-family:var(--mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.2); }
+
+/* ─── FOUNDER ─── */
+#founder {
+  background: var(--navy);
+  padding: 120px 52px;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px;
+  position: relative; overflow: hidden;
+}
+#founder::before {
+  content: 'SURAJ';
+  position: absolute; right: -20px; bottom: -60px;
+  font-family: var(--display); font-size: 220px; font-weight: 900;
+  color: rgba(0,105,92,0.05); pointer-events: none; line-height: 1; letter-spacing: -6px;
+}
+.founder-visual {
+  position: relative; display: flex; align-items: center; justify-content: center;
+}
+.founder-card {
+  width: 100%; max-width: 380px;
+  border: 1px solid rgba(0,105,92,0.25);
+  position: relative; overflow: hidden;
+}
+.founder-card-top {
+  background: var(--teal); padding: 40px 36px 32px;
+  position: relative; overflow: hidden;
+}
+.founder-card-top::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 180px; height: 180px; border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+.founder-initials {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: rgba(0,0,0,0.2); border: 2px solid rgba(255,255,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-size: 26px; font-weight: 900; color: var(--white);
+  margin-bottom: 20px;
+}
+
+.founder-photo-wrap {
+  position: relative; overflow: hidden;
+  border-top: 4px solid var(--teal);
+}
+.founder-photo { width: 100%; display: block; filter: grayscale(15%) contrast(1.05); transition: filter .4s; }
+.founder-photo-wrap:hover .founder-photo { filter: grayscale(0%) contrast(1.08); }
+.founder-photo-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 28px 32px 24px;
+  background: linear-gradient(to top, rgba(10,22,40,0.96) 0%, rgba(10,22,40,0.6) 60%, transparent 100%);
+}
+.founder-card-name { font-family: var(--display); font-size: 28px; font-weight: 900; color: var(--white); letter-spacing: -0.5px; line-height: 1; }
+.founder-card-title { font-family: var(--mono); font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-top: 8px; }
+
+.founder-card-bottom { background: var(--navy-m); padding: 28px 36px; display: flex; flex-direction: column; gap: 14px; }
+.founder-card-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--teal-xl);
+}
+.founder-card-tag::before { content: '→'; color: var(--teal); }
+
+.founder-text .chapter-label { color: var(--teal-l); }
+.founder-text h2 { font-family: var(--display); font-size: clamp(32px,3.8vw,52px); font-weight: 900; letter-spacing: -2px; color: var(--white); line-height: 1.05; margin-bottom: 24px; }
+.founder-text h2 em { color: var(--teal-l); font-style: italic; }
+.founder-text p { font-size: 15px; color: rgba(255,255,255,0.45); line-height: 1.9; font-weight: 300; margin-bottom: 16px; }
+.founder-text p strong { color: var(--teal-xl); font-weight: 400; }
+.founder-quote {
+  margin-top: 32px; padding: 24px 28px;
+  border-left: 3px solid var(--teal);
+  background: rgba(0,105,92,0.08);
+}
+.founder-quote p { font-family: var(--display); font-size: 17px; font-style: italic; color: rgba(255,255,255,0.7); line-height: 1.7; margin: 0; }
+
+/* ─── REVEAL ─── */
+.reveal { opacity:1; transform:none; }
+.reveal.animate { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.animate.up { opacity:1; transform:translateY(0); }
+.reveal-delay-1 { transition-delay:.1s }
+.reveal-delay-2 { transition-delay:.2s }
+.reveal-delay-3 { transition-delay:.3s }
+.reveal-delay-4 { transition-delay:.4s }
+
+/* ── MOBILE FIX ── */
+@media (max-width: 768px) {
+  nav { padding: 14px 20px; }
+  .nav-chapters { display: none; }
+  .hero { padding: 100px 20px 60px; }
+  .hero-orbit { display: none; }
+  .hero-title { font-size: 40px; letter-spacing: -1.5px; }
+  .hero-sub { font-size: 15px; }
+  #origin { grid-template-columns: 1fr; padding: 60px 20px; }
+  #origin::before { font-size: 80px; }
+  .origin-text { padding-right: 0; margin-bottom: 40px; }
+  .origin-stat-grid { grid-template-columns: 1fr 1fr; }
+  .lab-header { grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px; }
+  #lab { padding: 60px 20px; }
+  .lab-pillars { grid-template-columns: 1fr; }
+  .lab-pillar { border-right: none; border-bottom: 1px solid rgba(0,105,92,0.12); }
+  #orbit-section { grid-template-columns: 1fr; padding: 60px 20px; gap: 40px; }
+  .orbit-big-svg { max-width: 280px; }
+  #bhumi { padding: 60px 20px; }
+  .bhumi-layer { grid-template-columns: 40px 1fr; }
+  .bhumi-layer-stat { display: none; }
+  #expansion { padding: 60px 20px; }
+  .timeline::before { left: 20px; }
+  .tl-item { grid-template-columns: 1fr 40px; }
+  .tl-content-left { display: none; }
+  .tl-content-right { padding-left: 20px; }
+  .tl-item:nth-child(even) .tl-content-left { display: none; }
+  .tl-item:nth-child(even) .tl-content-right { order: unset; padding-left: 20px; padding-right: 0; text-align: left; }
+  .tl-item:nth-child(even) .tl-node { order: unset; }
+  #founder { grid-template-columns: 1fr; padding: 60px 20px; gap: 40px; }
+  #founder::before { font-size: 100px; }
+  .founder-card { max-width: 100%; }
+  #mission { padding: 80px 20px; }
+  .mission-bg-text { font-size: 80px; }
+  .mission-quote { font-size: 22px; }
+  #cta { grid-template-columns: 1fr; padding: 60px 20px; gap: 40px; }
+  footer { flex-direction: column; gap: 12px; padding: 32px 20px; text-align: center; }
+  .bhumi-header { margin-bottom: 40px; }
+  .expansion-header { margin-bottom: 40px; }
+  .tl-node { width: 40px; }
+}
+
+</style>
+</head>
+<body>
+
+<div id="dot"></div>
+<div id="ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">INTORA <span>LAB</span></a>
+  <ul class="nav-chapters">
+    <li><a href="#origin">Origin</a></li>
+    <li><a href="#lab">Lab</a></li>
+    <li><a href="#orbit-section">Orbit</a></li>
+    <li><a href="#bhumi">Bhumi</a></li>
+    <li><a href="#expansion">Expansion</a></li>
+    <li><a href="#founder">Founder</a></li>
+  </ul>
+  <div class="nav-progress"><div class="nav-progress-fill" id="progressFill"></div></div>
+</nav>
+
+<!-- ─────────────── HERO ─────────────── -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-year">2025</div>
+
+  <svg class="hero-orbit" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="140" cy="140" r="130" fill="none" stroke="#00695C" stroke-width="0.8" stroke-dasharray="5 4" opacity="0.2"/>
+    <g class="o-ring1">
+      <circle cx="140" cy="140" r="95" fill="none" stroke="#00695C" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.25"/>
+      <circle cx="140" cy="45" r="7" fill="#00897B"/>
+      <circle cx="140" cy="45" r="14" fill="none" stroke="#00897B" stroke-width="0.8" opacity="0.25"/>
+    </g>
+    <g class="o-ring2">
+      <ellipse cx="140" cy="140" rx="65" ry="25" fill="none" stroke="#00695C" stroke-width="0.8" opacity="0.2" transform="rotate(-25 140 140)"/>
+      <circle cx="200" cy="115" r="5" fill="#4DB6AC" opacity="0.5"/>
+    </g>
+    <circle cx="140" cy="140" r="40" fill="none" stroke="#00695C" stroke-width="0.6" opacity="0.15"/>
+    <circle cx="140" cy="140" r="22" fill="rgba(10,22,40,0.8)" stroke="#00695C" stroke-width="1.2"/>
+    <circle cx="140" cy="140" r="9" fill="#00695C" class="o-pulse"/>
+    <circle cx="140" cy="140" r="3.5" fill="rgba(255,255,255,0.5)"/>
+    <line x1="140" y1="118" x2="140" y2="110" stroke="#00695C" stroke-width="1.2" opacity="0.5"/>
+    <line x1="140" y1="162" x2="140" y2="170" stroke="#00695C" stroke-width="1.2" opacity="0.5"/>
+    <line x1="118" y1="140" x2="110" y2="140" stroke="#00695C" stroke-width="1.2" opacity="0.5"/>
+    <line x1="162" y1="140" x2="170" y2="140" stroke="#00695C" stroke-width="1.2" opacity="0.5"/>
+  </svg>
+
+  <div class="chapter-label hero-eyebrow" style="color:var(--teal-l)">The Intora Story</div>
+  <h1 class="hero-title">We started in<br>the mountains.<br>We're building for <em>the world.</em></h1>
+  <p class="hero-sub">From a single idea in Himachal Pradesh — to three platforms solving the hardest problems in agriculture, trade intelligence, and enterprise AI.</p>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ─────────────── ORIGIN ─────────────── -->
+<section id="origin">
+  <div class="origin-text">
+    <div class="chapter-label">Chapter One · Origin</div>
+    <h2 class="reveal -delay-1">It started with a<br><em>frustration.</em></h2>
+    <p class="reveal -delay-2"><strong>India is a country of 1.4 billion people.</strong> It has a ₹87 lakh crore agriculture sector, 600 million farmers, and one of the fastest-growing enterprise tech ecosystems in the world. And yet — the decisions that shape these systems are made almost entirely in the dark.</p>
+    <p class="reveal -delay-3">No satellite intelligence for crops. No real-time port data for trade. No AI layer for how companies allocate their most critical resource — their people.</p>
+    <p class="reveal -delay-3"><strong>Intora Lab was built to change that.</strong> Founded in Himachal Pradesh in 2025, we are building the intelligence infrastructure India's real problems actually need — not dashboards, not reports, but systems that make decisions better, at scale.</p>
+  </div>
+  <div class="origin-visual reveal -delay-2">
+    <div class="origin-stat-grid">
+      <div class="origin-stat"><div class="origin-stat-num">2025</div><div class="origin-stat-label">Founded · HP, India</div></div>
+      <div class="origin-stat"><div class="origin-stat-num">3</div><div class="origin-stat-label">Platforms Built</div></div>
+      <div class="origin-stat"><div class="origin-stat-num">600M+</div><div class="origin-stat-label">Lives Addressable</div></div>
+      <div class="origin-stat"><div class="origin-stat-num">₹87L Cr</div><div class="origin-stat-label">Market Opportunity</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── INTORA LAB ─────────────── -->
+<section id="lab">
+  <div class="lab-header">
+    <div>
+      <div class="chapter-label">Chapter Two · The First Platform</div>
+      <h2 class="reveal -delay-1">Intora Lab —<br>Workforce<br>Intelligence.</h2>
+    </div>
+    <div class="reveal -delay-2">
+      <p>Enterprises lose 30–40% of their workforce productivity not because their people are ineffective — but because they're in the wrong roles, on the wrong projects, at the wrong time.</p>
+      <p>Intora Lab fixes this with a platform built on <strong style="color:var(--navy)">Integer Linear Programming, cosine similarity skill matching, PERT/CPM scheduling,</strong> and Bayesian project outcome modeling. It doesn't just suggest — it optimises.</p>
+    </div>
+  </div>
+  <div class="lab-pillars">
+    <div class="lab-pillar">
+      <div class="lab-pillar-num">01 · Skill Matching</div>
+      <h3>Right Person.<br>Right Role.</h3>
+      <p>Cosine similarity vectors across 200+ skill dimensions match employees to projects with precision no HR process can replicate manually.</p>
+      <div class="lab-pillar-tag">ILP + Vector Search</div>
+    </div>
+    <div class="lab-pillar reveal -delay-1">
+      <div class="lab-pillar-num">02 · Project Scheduling</div>
+      <h3>Optimal<br>Timelines.</h3>
+      <p>PERT/CPM models calculate critical paths and resource contention. Projects ship faster. Delays are predicted before they happen.</p>
+      <div class="lab-pillar-tag">PERT / CPM</div>
+    </div>
+    <div class="lab-pillar reveal -delay-2">
+      <div class="lab-pillar-num">03 · Outcome Modeling</div>
+      <h3>Decisions.<br>Not Guesses.</h3>
+      <p>Bayesian models learn from historical project data to refine predictions continuously. Every project makes the next one smarter.</p>
+      <div class="lab-pillar-tag">Bayesian AI</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── INTORA ORBIT ─────────────── -->
+<section id="orbit-section">
+  <!-- starfield -->
+  <div class="orbit-starfield" id="stars"></div>
+
+  <div class="orbit-text">
+    <div class="chapter-label">Chapter Three · The Second Platform</div>
+    <h2 class="reveal -delay-1">Intora <em>Orbit</em> —<br>The World Seen<br>from Above.</h2>
+    <p class="reveal -delay-2">Trillions of dollars of global trade move through ports every year. And almost none of it is watched in real time. <strong>Supply chains break silently.</strong> Geopolitical disruptions are understood only after the damage is done.</p>
+    <p class="reveal -delay-2">Intora Orbit changes this using <strong>ESA Sentinel-2 multispectral satellite imagery</strong> — freely available at 10-metre resolution every 5 days — processed by ML classification models trained to detect vessel activity, cargo movement, and port congestion patterns.</p>
+    <p class="reveal -delay-3">We started with 6 ports. We're scaling to 50.</p>
+
+    <div class="orbit-metrics reveal -delay-3">
+      <div class="orbit-metric"><span class="orbit-metric-label">Ports Monitored</span><span class="orbit-metric-val">6 → 50</span></div>
+      <div class="orbit-metric"><span class="orbit-metric-label">Image Resolution</span><span class="orbit-metric-val">10m/px</span></div>
+      <div class="orbit-metric"><span class="orbit-metric-label">Revisit Cycle</span><span class="orbit-metric-val">5 Days</span></div>
+      <div class="orbit-metric"><span class="orbit-metric-label">Data Source</span><span class="orbit-metric-val">ESA Sentinel-2</span></div>
+    </div>
+  </div>
+
+  <div class="orbit-vis reveal -delay-2">
+    <svg class="orbit-big-svg" viewBox="0 0 460 460" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" style="stop-color:#00897B;stop-opacity:.15"/>
+          <stop offset="100%" style="stop-color:#00697C;stop-opacity:0"/>
+        </radialGradient>
+        <linearGradient id="coregrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#00897B"/>
+          <stop offset="100%" style="stop-color:#00695C"/>
+        </linearGradient>
+      </defs>
+      <circle cx="230" cy="230" r="210" fill="url(#glow)"/>
+      <circle cx="230" cy="230" r="205" fill="none" stroke="#00695C" stroke-width="0.5" stroke-dasharray="8 6" opacity="0.2"/>
+      <g class="o-big-ring1">
+        <circle cx="230" cy="230" r="165" fill="none" stroke="#00695C" stroke-width="0.8" stroke-dasharray="5 5" opacity="0.3"/>
+        <circle cx="230" cy="65" r="10" fill="#00897B"/>
+        <circle cx="230" cy="65" r="20" fill="none" stroke="#00897B" stroke-width="0.8" opacity="0.2"/>
+        <circle cx="390" cy="230" r="7" fill="#4DB6AC" opacity="0.6"/>
+      </g>
+      <g class="o-big-ring2">
+        <ellipse cx="230" cy="230" rx="120" ry="45" fill="none" stroke="#00695C" stroke-width="0.8" opacity="0.2" transform="rotate(-30 230 230)"/>
+        <circle cx="340" cy="165" r="8" fill="#00695C" opacity="0.5"/>
+      </g>
+      <g class="o-big-ring3">
+        <ellipse cx="230" cy="230" rx="88" ry="30" fill="none" stroke="#4DB6AC" stroke-width="0.5" opacity="0.15" transform="rotate(20 230 230)"/>
+      </g>
+      <circle cx="230" cy="230" r="78" fill="none" stroke="#00695C" stroke-width="0.5" opacity="0.1"/>
+      <!-- crosshair -->
+      <line x1="230" y1="26" x2="230" y2="52" stroke="#00897B" stroke-width="1.5" opacity="0.4"/>
+      <line x1="434" y1="230" x2="408" y2="230" stroke="#00897B" stroke-width="1.5" opacity="0.4"/>
+      <line x1="230" y1="434" x2="230" y2="408" stroke="#00897B" stroke-width="1.5" opacity="0.4"/>
+      <line x1="26" y1="230" x2="52" y2="230" stroke="#00897B" stroke-width="1.5" opacity="0.4"/>
+      <!-- core -->
+      <circle cx="230" cy="230" r="54" fill="#0D1F35" stroke="url(#coregrad)" stroke-width="1.5"/>
+      <circle cx="230" cy="230" r="34" fill="none" stroke="#00695C" stroke-width="0.5" opacity="0.3"/>
+      <circle cx="230" cy="230" r="18" fill="url(#coregrad)" class="o-pulse"/>
+      <circle cx="230" cy="230" r="6" fill="rgba(255,255,255,0.6)"/>
+      <line x1="230" y1="176" x2="230" y2="162" stroke="#00897B" stroke-width="1.5" opacity="0.6"/>
+      <line x1="230" y1="284" x2="230" y2="298" stroke="#00897B" stroke-width="1.5" opacity="0.6"/>
+      <line x1="176" y1="230" x2="162" y2="230" stroke="#00897B" stroke-width="1.5" opacity="0.6"/>
+      <line x1="284" y1="230" x2="298" y2="230" stroke="#00897B" stroke-width="1.5" opacity="0.6"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ─────────────── INTORA BHUMI ─────────────── -->
+<section id="bhumi">
+  <div class="bhumi-header">
+    <div class="chapter-label">Chapter Four · The Third Platform</div>
+    <h2 class="reveal -delay-1">Intora <em>Bhumi</em> —<br>Intelligence for<br>600 Million Farmers.</h2>
+    <p class="reveal -delay-2">Agriculture feeds a billion people. It employs more than half India's workforce. And yet the farmer — the person at the centre of it all — has almost no access to the information, markets, or finance that could transform their livelihood. Intora Bhumi is built to change this at scale across four compounding layers.</p>
+  </div>
+  <div class="bhumi-layers">
+    <div class="bhumi-layer">
+      <div class="bhumi-layer-num">01 · Satellite</div>
+      <div class="bhumi-layer-content">
+        <h3>See What the Eye Cannot</h3>
+        <p>NDVI indices from Sentinel-2 imagery identify crop stress, soil moisture, and pest risk at field level — 7 days before it's visible to the naked eye. Advisories delivered in vernacular languages via mobile.</p>
+      </div>
+      <div class="bhumi-layer-stat">
+        <div class="stat-big">30–40%</div>
+        <div class="stat-desc">Input waste eliminated via precision advisory</div>
+      </div>
+    </div>
+    <div class="bhumi-layer reveal -delay-1">
+      <div class="bhumi-layer-num">02 · Market</div>
+      <div class="bhumi-layer-content">
+        <h3>Direct Farm to Buyer</h3>
+        <p>AI-powered demand signals from port-level export data (Intora Orbit) connect farmers to the right buyers at the right time. 4–5 middlemen removed from the chain.</p>
+      </div>
+      <div class="bhumi-layer-stat">
+        <div class="stat-big">4–5x</div>
+        <div class="stat-desc">More income when middlemen are removed</div>
+      </div>
+    </div>
+    <div class="bhumi-layer reveal -delay-2">
+      <div class="bhumi-layer-num">03 · Finance</div>
+      <div class="bhumi-layer-content">
+        <h3>Credit Where It's Earned</h3>
+        <p>Satellite-verified crop data becomes credit collateral. BNPL harvest financing and insurance products underwritten by real-world ground truth — not paperwork. Built on ONDC + OCEN rails.</p>
+      </div>
+      <div class="bhumi-layer-stat">
+        <div class="stat-big">₹0</div>
+        <div class="stat-desc">Collateral required when land is already verified</div>
+      </div>
+    </div>
+    <div class="bhumi-layer reveal -delay-3">
+      <div class="bhumi-layer-num">04 · Data</div>
+      <div class="bhumi-layer-content">
+        <h3>Intelligence that Compounds</h3>
+        <p>Every farmer, every field, every season — feeding a B2B intelligence layer sold to food processors, exporters, agri funds, and state governments. The network effect that makes Bhumi defensible.</p>
+      </div>
+      <div class="bhumi-layer-stat">
+        <div class="stat-big">₹87L Cr</div>
+        <div class="stat-desc">Total addressable agri market, India</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── EXPANSION TIMELINE ─────────────── -->
+<section id="expansion">
+  <div class="expansion-header">
+    <div class="chapter-label">Chapter Five · The Road Ahead</div>
+    <h2 class="reveal -delay-1">How We Are Expanding.</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item active">
+      <div class="tl-content-left">
+        <div class="tl-date">Q1 2025</div>
+        <div class="tl-title">Intora Founded</div>
+        <div class="tl-desc">Born in Himachal Pradesh. First lines of code. First prototype of the workforce optimization engine.</div>
+      </div>
+      <div class="tl-node"><div class="tl-dot"></div></div>
+      <div class="tl-content-right"></div>
+    </div>
+    <div class="tl-item active">
+      <div class="tl-content-left"></div>
+      <div class="tl-node"><div class="tl-dot"></div></div>
+      <div class="tl-content-right">
+        <div class="tl-date">Q2 2025</div>
+        <div class="tl-title">Intora Orbit Prototype Live</div>
+        <div class="tl-desc">6 major ports monitored via Sentinel-2. ML classification pipeline operational. Geopolitical risk scoring system in testing.</div>
+      </div>
+    </div>
+    <div class="tl-item active">
+      <div class="tl-content-left">
+        <div class="tl-date">Q3 2025</div>
+        <div class="tl-title">Intora Bhumi Thesis Validated</div>
+        <div class="tl-desc">Full venture thesis built. NDVI advisory pipeline scoped. GTM strategy locked — Phase 1: Punjab wheat, 10,000 farmers via FPOs.</div>
+      </div>
+      <div class="tl-node"><div class="tl-dot"></div></div>
+      <div class="tl-content-right"></div>
+    </div>
+    <div class="tl-item active">
+      <div class="tl-content-left"></div>
+      <div class="tl-node"><div class="tl-dot"></div></div>
+      <div class="tl-content-right">
+        <div class="tl-date">Q4 2025</div>
+        <div class="tl-title">IP Filing &amp; Company Registration</div>
+        <div class="tl-desc">Trademark "Intora" across 5 classes. Provisional patents for all three platforms. DPIIT Startup India recognition. Pvt Ltd incorporated.</div>
+      </div>
+    </div>
+    <div class="tl-item future">
+      <div class="tl-content-left">
+        <div class="tl-date">Q1 2026</div>
+        <div class="tl-title">Orbit — 20 Ports · First Revenue</div>
+        <div class="tl-desc">First institutional client onboarded. AIS vessel tracking integrated. Scaling to 20 ports across South Asia, Middle East, and East Africa.</div>
+      </div>
+      <div class="tl-node"><div class="tl-dot"></div></div>
+      <div class="tl-content-right"></div>
+    </div>
+    <div class="tl-item future">
+      <div class="tl-content-left"></div>
+      <div class="tl-node"><div class="tl-dot"></div></div>
+      <div class="tl-content-right">
+        <div class="tl-date">Q2 2026</div>
+        <div class="tl-title">Bhumi Pilot — 10,000 Farmers</div>
+        <div class="tl-desc">Punjab wheat pilot live. Vernacular mobile app deployed. First FPO partnerships signed. Proving 15%+ yield improvement at field level.</div>
+      </div>
+    </div>
+    <div class="tl-item future">
+      <div class="tl-content-left">
+        <div class="tl-date">Q3 2026</div>
+        <div class="tl-title">Series A — ₹15–25 Cr</div>
+        <div class="tl-desc">First institutional fundraise. Expanding all three platforms simultaneously. First 3 enterprise clients on Lab platform. Bhumi scaling to 100K farmers.</div>
+      </div>
+      <div class="tl-node"><div class="tl-dot"></div></div>
+      <div class="tl-content-right"></div>
+    </div>
+    <div class="tl-item future">
+      <div class="tl-content-left"></div>
+      <div class="tl-node"><div class="tl-dot"></div></div>
+      <div class="tl-content-right">
+        <div class="tl-date">2027+</div>
+        <div class="tl-title">Satellite Constellation Planning</div>
+        <div class="tl-desc">Intora Orbit's long-term vision: proprietary satellite coverage. Planetary-scale intelligence. Built to last a century.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── FOUNDER ─────────────── -->
+<section id="founder">
+  <div class="founder-visual">
+    <div class="founder-card">
+      <div class="founder-card-top">
+        <div class="founder-initials">SP</div>
+        <div class="founder-card-name">Suraj Panwar</div>
+        <div class="founder-card-title">Founder &amp; CEO · Intora Lab</div>
+      </div>
+      <div class="founder-card-bottom">
+        <div class="founder-card-tag">Solan, Himachal Pradesh, India</div>
+        <div class="founder-card-tag">MBA · Marketing Specialisation</div>
+        <div class="founder-card-tag">AI · Satellite · AgriTech Builder</div>
+        <div class="founder-card-tag">Founder since 2025</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="founder-text">
+    <div class="chapter-label">The Builder</div>
+    <h2>A young <em>visionary</em><br>from the hills of<br>Himachal.</h2>
+    <p><strong>Suraj Panwar</strong> grew up in Solan, Himachal Pradesh — a place that teaches you to think long, build slow, and never underestimate what one person can set in motion from the mountains.</p>
+    <p>Currently pursuing his <strong>MBA with a Marketing specialisation</strong>, Suraj is simultaneously building three intelligence platforms — writing code, designing systems, and laying the IP foundation for a company he intends to scale globally. He is proof that geography is not a limitation; it is a perspective.</p>
+    <p>At an age when most are still mapping out their first career step, Suraj is already building infrastructure for <strong>600 million farmers, global trade intelligence, and enterprise AI</strong> — all from Solan.</p>
+    <div class="founder-quote">
+      <p>"The mountains taught me patience. The problems taught me urgency. Intora is what happens when both meet."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── MISSION ─────────────── -->
+<section id="mission">
+  <div class="mission-bg-text">INTORA</div>
+  <div class="chapter-label" style="color:rgba(0,137,123,0.5);justify-content:center">The Why</div>
+  <div class="mission-quote reveal -delay-1">
+    "The world doesn't need more tech.<br>It needs <strong>intelligence with purpose</strong> —<br>deployed where it matters most."
+  </div>
+  <div class="mission-attr reveal -delay-2">— Intora Lab · Himachal Pradesh, India · Est. 2025</div>
+</section>
+
+<!-- ─────────────── CTA ─────────────── -->
+<section id="cta">
+  <div class="cta-left">
+    <h2 class="">Join the<br>Intora story.</h2>
+    <p class="reveal -delay-1">Whether you're an investor, an agri cooperative, an enterprise looking to optimise, or someone who wants to work on problems that actually matter — we want to hear from you.</p>
+  </div>
+  <div class="cta-right reveal -delay-2">
+    <div class="cta-form">
+      <input class="cta-input" type="text" placeholder="Your name">
+      <input class="cta-input" type="email" placeholder="your@email.com">
+      <button class="cta-btn">Get in Touch →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">INTORA <span>LAB</span></div>
+  <div class="footer-copy">Built for the World's Real Problems. · © 2025 Intora Lab · Solan, HP, India</div>
+  <div class="footer-copy">Founded by Suraj Panwar · hello@intora.in</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* cursor */
+const dot = document.getElementById('dot');
+const ring = document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+(function tick(){
+  dot.style.left=mx+'px'; dot.style.top=my+'px';
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a,button,input,.lab-pillar,.bhumi-layer,.origin-stat,.tl-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{dot.style.transform='translate(-50%,-50%) scale(2.5)';ring.style.opacity='0.8';ring.style.transform='translate(-50%,-50%) scale(1.4)';});
+  el.addEventListener('mouseleave',()=>{dot.style.transform='translate(-50%,-50%) scale(1)';ring.style.opacity='0.35';ring.style.transform='translate(-50%,-50%) scale(1)';});
+});
+
+/* progress bar */
+window.addEventListener('scroll', ()=>{
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('progressFill').style.width = pct+'%';
+});
+
+/* scroll reveal */
+// Only animate on desktop
+if (window.innerWidth > 768) {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('animate'));
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('up'), i*80); obs.unobserve(e.target); }
+    });
+  },{threshold:.08, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+/* starfield */
+const sf = document.getElementById('stars');
+for(let i=0;i<80;i++){
+  const s = document.createElement('div');
+  const sz = Math.random()*2+1;
+  s
